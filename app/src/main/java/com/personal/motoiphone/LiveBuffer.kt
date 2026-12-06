@@ -170,11 +170,13 @@ class LiveBuffer(private val context: Context) {
                     val sampleUs = ex.sampleTime
                     val wallUs = seg.startMs * 1000L + sampleUs
                     if (outTrack != null && wallUs >= originUs && wallUs <= to * 1000L) {
-                        val size = ex.readSampleData(buffer.clear(), 0)
+                        buffer.clear()
+                        val size = ex.readSampleData(buffer, 0)
                         if (size > buffer.capacity()) {
                             buffer = ByteBuffer.allocate(size * 2)
                             ex.seekTo(sampleUs, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
-                            ex.readSampleData(buffer.clear(), 0)
+                            buffer.clear()
+                            ex.readSampleData(buffer, 0)
                         }
                         info.set(0, size, wallUs - originUs, if ((ex.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC) != 0) MediaCodec.BUFFER_FLAG_KEY_FRAME else 0)
                         muxer.writeSampleData(outTrack, buffer, info)
