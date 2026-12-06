@@ -9,8 +9,8 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">0dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:minimumHeight">0dp</item>
-        <item name="android:minimumWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
         <item name="android:paddingStart">14dp</item>
         <item name="android:paddingEnd">14dp</item>
         <item name="android:paddingTop">8dp</item>
