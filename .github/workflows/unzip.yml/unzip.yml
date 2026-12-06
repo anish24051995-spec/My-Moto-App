@@ -1,6 +1,7 @@
 name: Unzip
 on:
-  workflow_dispatch:
+  push:
+    branches: [ main ]
 jobs:
   unzip:
     runs-on: ubuntu-latest
